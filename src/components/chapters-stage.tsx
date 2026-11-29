@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { boardChapters, FREE_STATUS, SOON_STATUS, type BoardArt, type BoardChapter } from "@/lib/chapter-board";
+import { boardChapters, type BoardArt, type BoardChapter } from "@/lib/chapter-board";
 import { CHAPTER_COUNT } from "@/lib/catalog";
 
 import styles from "./chapters-stage.module.css";
@@ -40,10 +40,8 @@ interface Origin {
 }
 
 export function ChaptersStage() {
-  const headingId = useId();
   const soonTitleId = useId();
   const [index, setIndex] = useState(0);
-  const [hint, setHint] = useState(true);
   const [opened, setOpened] = useState<number | null>(null);
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
   const [soon, setSoon] = useState<number | null>(null);
@@ -160,7 +158,6 @@ export function ChaptersStage() {
     if (next === indexRef.current) return;
     indexRef.current = next;
     setIndex(next);
-    setHint(false);
     setLive(spoken(CHAPTERS[next]));
   }
 
@@ -236,7 +233,6 @@ export function ChaptersStage() {
   const openChapterData = openedChapter?.readHref && openedChapter.name ? openedChapter : null;
   const soonChapter = soon == null ? null : CHAPTERS.find((chapter) => chapter.number === soon) ?? null;
   const modal = openChapterData != null || soonChapter != null;
-  const first = CHAPTERS[0];
 
   return (
     <section
@@ -247,23 +243,6 @@ export function ChaptersStage() {
       data-soon={soonChapter ? "" : undefined}
     >
       <div className={styles.rest} inert={modal ? true : undefined}>
-        <div className={styles.panel}>
-          <h2 id={headingId}>Chapters</h2>
-          <p className={styles.status}>{FREE_STATUS}</p>
-          <p className={styles.status}>{SOON_STATUS}</p>
-          {first?.name ? (
-            <button type="button" className={styles.start} onClick={() => openChapter(first.number)}>
-              <span className={styles.startLabel}>Start here: </span>
-              <span className={styles.startName}>
-                Chapter {first.number} · {first.name}
-              </span>
-            </button>
-          ) : null}
-          <p className={styles.hint} hidden={!hint}>
-            Swipe to flip
-          </p>
-        </div>
-
         <div className={styles.path} onKeyDown={onPathKeyDown}>
           <svg className={styles.glow} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path className={styles.bloom} d={PATH_D} />

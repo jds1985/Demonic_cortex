@@ -17,7 +17,6 @@
 }
 
 .rest,
-.panel,
 .path,
 .phone,
 .opener,
@@ -26,81 +25,11 @@
   pointer-events: auto;
 }
 
-.panel {
-  position: absolute;
-  z-index: 6;
-  top: clamp(6.4rem, 22vh, 15rem);
-  left: max(0.75rem, 3vw);
-  width: min(44rem, 37vw);
-  max-width: calc(100% - 1.5rem);
-  margin: 0;
-  padding: 0.95rem 1.15rem 1.05rem;
-  border-radius: 1.15rem;
-  border: 2px solid #e6c27a;
-  background: rgba(8, 4, 6, 0.78);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  text-align: left;
-}
-
-.panel h2,
 .soonNote h2,
 .caption {
   font-family: "Grenze", Georgia, "Times New Roman", serif;
   font-weight: 800;
   letter-spacing: 0;
-}
-
-.panel h2 {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.7rem, 2vw, 2.15rem);
-  line-height: 1.1;
-  color: #f0d7a8;
-}
-
-.status {
-  margin: 0;
-  font-size: clamp(1.12rem, 1.25vw, 1.35rem);
-  font-weight: 650;
-  line-height: 1.35;
-  color: #f6efe6;
-  text-shadow: 0 1px 2px #000;
-}
-
-.start {
-  display: block;
-  width: 100%;
-  margin: 0.55rem 0 0;
-  padding: 0.2rem 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  font-size: clamp(1.15rem, 1.35vw, 1.4rem);
-  font-weight: 700;
-  line-height: 1.3;
-  min-height: 2.75rem;
-}
-
-.startLabel {
-  color: #f6efe6;
-}
-
-.startName {
-  color: #f0d7a8;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-  text-decoration-thickness: 2px;
-}
-
-.hint {
-  display: none;
-  margin: 0.45rem 0 0;
-  font-size: clamp(1.12rem, 4.4vw, 1.35rem);
-  font-weight: 800;
-  color: #f0d7a8;
 }
 
 .path {
@@ -286,8 +215,7 @@
   background: rgba(0, 0, 0, 0.5);
 }
 
-.layer[data-phase="open"] .rest,
-.layer[data-soon] .panel {
+.layer[data-phase="open"] .rest {
   visibility: hidden;
 }
 
@@ -470,31 +398,6 @@
 @media (max-width: 52rem) {
   .path {
     display: none;
-  }
-
-  .panel {
-    top: 5.15rem;
-    left: 0.4rem;
-    right: 0.4rem;
-    width: auto;
-    max-width: none;
-    padding: 0.65rem 0.75rem 0.7rem;
-  }
-
-  .panel h2 {
-    font-size: 1.6rem;
-  }
-
-  .status {
-    font-size: 1.08rem;
-  }
-
-  .start {
-    display: none;
-  }
-
-  .hint:not([hidden]) {
-    display: block;
   }
 
   .phone {
@@ -732,26 +635,6 @@
 }
 
 @media (max-width: 22rem) {
-  .panel {
-    top: 4.55rem;
-    padding: 0.4rem 0.55rem 0.45rem;
-  }
-
-  .panel h2 {
-    margin-bottom: 0.15rem;
-    font-size: 1.35rem;
-  }
-
-  .status {
-    font-size: 0.98rem;
-    line-height: 1.25;
-  }
-
-  .hint:not([hidden]) {
-    margin-top: 0.2rem;
-    font-size: 1.02rem;
-  }
-
   .phone {
     top: max(32%, 11.6rem);
     bottom: 8.2rem;
@@ -759,7 +642,6 @@
 }
 
 @media (forced-colors: active) {
-  .panel,
   .frame,
   .back,
   .soonNote,
@@ -772,10 +654,6 @@
     box-shadow: none;
   }
 
-  .panel h2,
-  .status,
-  .startName,
-  .hint,
   .soonWords,
   .readLine,
   .soonNote h2,
