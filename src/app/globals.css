@@ -2045,39 +2045,6 @@ body:has(.home-stage) main {
   box-sizing: border-box;
 }
 
-.home-socials {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-width: 100%;
-}
-
-.home-social-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.15rem;
-  height: 3.15rem;
-  border-radius: 999px;
-  background: rgba(8, 4, 6, 0.58);
-  border: 2px solid #f0d7a8;
-  color: #f6efe6;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 1px 0 rgba(255, 240, 220, 0.2) inset, 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-
-.home-social-mark svg {
-  width: 1.55rem;
-  height: 1.55rem;
-  fill: currentColor;
-}
-
 .home-nav {
   display: flex;
   flex-wrap: wrap;
@@ -2123,20 +2090,6 @@ body:has(.home-stage) main {
 }
 
 @media (max-width: 39.99rem) {
-  .home-socials {
-    gap: 0.35rem;
-  }
-
-  .home-social-mark {
-    width: 2.7rem;
-    height: 2.7rem;
-  }
-
-  .home-social-mark svg {
-    width: 1.3rem;
-    height: 1.3rem;
-  }
-
   .home-nav {
     gap: 0.15rem 0.2rem;
     padding: 0.4rem 0.4rem;
@@ -2149,16 +2102,6 @@ body:has(.home-stage) main {
 }
 
 @media (min-width: 40rem) {
-  .home-social-mark {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .home-social-mark svg {
-    width: 1.7rem;
-    height: 1.7rem;
-  }
-
   .home-nav {
     gap: 0.4rem 1.1rem;
     padding: 0.55rem 1.1rem;
@@ -2179,11 +2122,6 @@ body:has(.home-stage) main {
   }
 }
 
-/* The open chapter view hides the social row so the cover and title page can sit large above the nav. */
-.home-stage:has([data-chapter-open]) .home-socials {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-stage *,
   .home-stage *::before,
@@ -2195,8 +2133,7 @@ body:has(.home-stage) main {
 
 @media (forced-colors: active) {
   .home-nav,
-  .home-notice,
-  .home-social-mark {
+  .home-notice {
     border: 2px solid CanvasText;
     background: Canvas;
     color: CanvasText;

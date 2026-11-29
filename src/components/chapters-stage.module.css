@@ -505,7 +505,7 @@
     left: 0;
     right: 0;
     top: max(38%, 14.5rem);
-    bottom: 11.35rem;
+    bottom: 7.15rem;
     min-width: 0;
     min-height: 0;
   }
@@ -725,6 +725,12 @@
   }
 }
 
+@media (max-width: 39.99rem) {
+  .phone {
+    bottom: 7.95rem;
+  }
+}
+
 @media (max-width: 22rem) {
   .panel {
     top: 4.55rem;
@@ -748,7 +754,7 @@
 
   .phone {
     top: max(32%, 11.6rem);
-    bottom: 11.6rem;
+    bottom: 8.2rem;
   }
 }
 
