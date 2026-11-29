@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 
-import { CharacterGrid } from "@/components/character-grid";
+import { CharactersStage } from "@/components/characters-stage";
+import { HomeChrome } from "@/components/home-chrome";
 
 export const metadata: Metadata = {
   title: "Characters",
-  description: "Rayne, Heaven, Lou, and Duke. Portrait art is not on the site yet.",
+  description: "Rayne, Heaven, Lou, and Duke.",
 };
 
 export default function CharactersPage() {
   return (
-    <div className="wrap">
-      <CharacterGrid heading="Characters" level="h1" />
-    </div>
+    <HomeChrome current="/characters">
+      <CharactersStage />
+    </HomeChrome>
   );
 }

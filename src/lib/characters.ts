@@ -1,10 +1,7 @@
-import { artDirection } from "./site";
-
 export interface Character {
   id: string;
   name: string;
   role: string;
-  description: string;
   image: string | null;
   alt: string;
 }
@@ -22,7 +19,6 @@ export const characters: Character[] = [
     id: "rayne",
     name: "Rayne",
     role: "The mother and narrator",
-    description: "Description coming soon.",
     image: "/art/rayne.jpg",
     alt: "Rayne",
   },
@@ -30,7 +26,6 @@ export const characters: Character[] = [
     id: "heaven",
     name: "Heaven",
     role: "Rayne's daughter",
-    description: "Description coming soon.",
     image: "/art/heaven.jpg",
     alt: "Heaven",
   },
@@ -38,7 +33,6 @@ export const characters: Character[] = [
     id: "lou",
     name: "Lou",
     role: "Rayne's husband. He was not who he seemed.",
-    description: "Description coming soon.",
     image: "/art/lou.jpg",
     alt: "Lou",
   },
@@ -46,10 +40,7 @@ export const characters: Character[] = [
     id: "duke",
     name: "Duke",
     role: "Guides Rayne toward the soul key and the demonic cortex.",
-    description: "Description coming soon.",
     image: "/art/duke.jpg",
     alt: "Duke",
   },
 ];
-
-export const characterArtLabel = artDirection;
