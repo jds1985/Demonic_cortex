@@ -1,0 +1,72 @@
+.buyRow {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  width: min(48rem, calc(100% - 1.5rem));
+  margin: 0.58rem 0 0.48rem;
+  pointer-events: none;
+}
+
+.buyRow[data-hidden] {
+  visibility: hidden;
+}
+
+.buy {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: min(62vw, 21.6rem);
+  max-width: 100%;
+  margin: 0;
+  padding: 0.175em 0.4em;
+  border: 3px solid #e6c27a;
+  border-radius: 999px;
+  background: rgba(8, 4, 6, 0.9);
+  color: #f6efe6;
+  font-family: "Grenze", Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 8vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  text-shadow:
+    0 0.06em 0 #140806,
+    0.06em 0 0 #140806,
+    -0.06em 0 0 #140806,
+    0 -0.06em 0 #140806;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(230, 194, 122, 0.28);
+  cursor: pointer;
+}
+
+.buy:focus-visible {
+  outline: 3px solid #ffb080;
+  outline-offset: 3px;
+}
+
+.buyLabel {
+  display: inline-block;
+  transform: translateY(-2px);
+  pointer-events: none;
+}
+
+@media (max-width: 52rem) {
+  .buyRow {
+    width: calc(100% - 0.5rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .buy {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    text-shadow: none;
+    forced-color-adjust: none;
+  }
+}
