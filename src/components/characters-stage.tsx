@@ -73,8 +73,33 @@ export function CharactersStage() {
     if (!scroller) return;
     const clamped = Math.min(PEOPLE.length - 1, Math.max(0, next));
     const behavior = prefersReducedMotion() ? "auto" : "smooth";
+    const moving = scrollToIndex(scroller, clamped, behavior);
+    // Already centered: scrollTo is a no-op, so scroll/scrollend never fire.
+    if (!moving) {
+      setSettled(true);
+      return;
+    }
     if (behavior === "smooth") setSettled(false);
-    scrollToIndex(scroller, clamped, behavior);
+  }, []);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    function onScrollEnd() {
+      const el = scrollerRef.current;
+      if (!el) return;
+      const next = nearestIndex(el);
+      const card = el.querySelectorAll<HTMLElement>("[data-card]")[next];
+      const close = card ? Math.abs(centerDelta(el, card)) < Math.max(14, card.offsetWidth * 0.08) : false;
+      if (!close) return;
+      if (next !== indexRef.current) {
+        indexRef.current = next;
+        setIndex(next);
+      }
+      setSettled(true);
+    }
+    scroller.addEventListener("scrollend", onScrollEnd);
+    return () => scroller.removeEventListener("scrollend", onScrollEnd);
   }, []);
 
   useEffect(() => {
@@ -164,7 +189,10 @@ export function CharactersStage() {
     setDragging(false);
     if (drag.moved) {
       const next = nearestIndex(scroller);
-      scrollToIndex(scroller, next, prefersReducedMotion() ? "auto" : "smooth");
+      const behavior = prefersReducedMotion() ? "auto" : "smooth";
+      const moving = scrollToIndex(scroller, next, behavior);
+      if (!moving) setSettled(true);
+      else if (behavior === "smooth") setSettled(false);
     }
   }
 
@@ -311,12 +339,13 @@ function nearestIndex(scroller: HTMLElement): number {
   return best;
 }
 
-function scrollToIndex(scroller: HTMLElement, index: number, behavior: ScrollBehavior) {
+function scrollToIndex(scroller: HTMLElement, index: number, behavior: ScrollBehavior): boolean {
   const card = scroller.querySelectorAll<HTMLElement>("[data-card]")[index];
-  if (!card) return;
+  if (!card) return false;
   const delta = centerDelta(scroller, card);
-  if (Math.abs(delta) < 1) return;
+  if (Math.abs(delta) < 1) return false;
   scroller.scrollTo({ left: scroller.scrollLeft + delta, behavior });
+  return true;
 }
 
 function prefersReducedMotion(): boolean {
