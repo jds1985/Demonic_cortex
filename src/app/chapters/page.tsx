@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 
-import { ChapterList } from "@/components/chapter-list";
+import { ChaptersStage } from "@/components/chapters-stage";
+import { HomeChrome } from "@/components/home-chrome";
+import { FREE_STATUS, SOON_STATUS } from "@/lib/chapter-board";
 
 export const metadata: Metadata = {
   title: "Chapters",
-  description: "Thirteen chapters of Demonic Cortex. Chapters 1 through 4 are free. Later chapters stay locked until subscriptions open.",
+  description: `${FREE_STATUS} ${SOON_STATUS}`,
 };
 
 export default function ChaptersPage() {
   return (
-    <div className="wrap">
-      <ChapterList level="h1" />
-    </div>
+    <HomeChrome current="/chapters">
+      <ChaptersStage />
+    </HomeChrome>
   );
 }

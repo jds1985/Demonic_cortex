@@ -2179,6 +2179,11 @@ body:has(.home-stage) main {
   }
 }
 
+/* The open chapter view hides the social row so the cover and title page can sit large above the nav. */
+.home-stage:has([data-chapter-open]) .home-socials {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-stage *,
   .home-stage *::before,
