@@ -151,7 +151,18 @@ describe("comic chapters", () => {
     assert.equal(chapter.leaves[38]?.stem, "p37");
   });
 
+  it("opens chapter 12, The Hell Train, with 45 pages", () => {
+    const chapter = getComicChapter(12);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 47);
+    assert.equal(chapter.heading, "Chapter Twelve");
+    assert.equal(chapter.name, "The Hell Train");
+    assert.equal(chapter.folder, "/comics/ch12");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Twelve: The Hell Train.");
+    assert.equal(chapter.leaves[46]?.stem, "p45");
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(12), null);
+    assert.equal(getComicChapter(13), null);
   });
 });

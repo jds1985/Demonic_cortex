@@ -127,6 +127,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 11 cover. Under the glowing title Demonic Cortex, Rayne and Duke stand with the glossy black Type K hearse before the towering Hell Gate under a burning red sky. Rayne is on the left in a dark coat, her long silver-grey box braids falling over dark crow-wing armor on her chest, one green eye and one blue. Duke stands beside her in a plain wide-brim hat and long black coat, his blue eyes glowing.",
   },
+  {
+    number: 12,
+    heading: "Chapter Twelve",
+    name: "The Hell Train",
+    pageCount: 45,
+    coverAlt:
+      "Chapter 12 cover. Under the glowing title Demonic Cortex, a huge black gothic locomotive with spires, horned demon faces, and glowing red runes on its cars roars straight out of a swirling ring of fire and purple smoke, riding burning rails across a dark rocky wasteland.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {
