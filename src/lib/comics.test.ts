@@ -162,7 +162,18 @@ describe("comic chapters", () => {
     assert.equal(chapter.leaves[46]?.stem, "p45");
   });
 
+  it("opens chapter 13, Pale Moon Rising, with 45 pages", () => {
+    const chapter = getComicChapter(13);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 47);
+    assert.equal(chapter.heading, "Chapter Thirteen");
+    assert.equal(chapter.name, "Pale Moon Rising");
+    assert.equal(chapter.folder, "/comics/ch13");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Thirteen: Pale Moon Rising.");
+    assert.equal(chapter.leaves[46]?.stem, "p45");
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(13), null);
+    assert.equal(getComicChapter(14), null);
   });
 });

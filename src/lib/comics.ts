@@ -135,6 +135,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 12 cover. Under the glowing title Demonic Cortex, a huge black gothic locomotive with spires, horned demon faces, and glowing red runes on its cars roars straight out of a swirling ring of fire and purple smoke, riding burning rails across a dark rocky wasteland.",
   },
+  {
+    number: 13,
+    heading: "Chapter Thirteen",
+    name: "Pale Moon Rising",
+    pageCount: 45,
+    coverAlt:
+      "Chapter 13 cover. Under the glowing title Demonic Cortex, Rayne stands in a moonlit forest in her new armor: a black crow-feather top with a crow head at the chest, an open grey-brown wolf-fur vest with big iron spikes, spiked fur bracers, fur capri pants, and her long navy coat. She has long silver-grey box braids, one green eye and one blue. Behind her a huge grey-black werewolf howls at the full moon, broken chains hanging from his wrists, while black crows circle overhead.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {

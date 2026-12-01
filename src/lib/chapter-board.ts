@@ -2,8 +2,8 @@ import { listChapters, type ChapterAccess } from "./catalog";
 import { getComicChapter, leafSrc, leafSrcSet, type ComicChapter, type ComicLeaf } from "./comics";
 
 /** Shown on the chapters page. Kept in one place so the page cannot drift. */
-export const FREE_STATUS = "Chapters 1 through 12 are free to read.";
-export const SOON_STATUS = "Chapter 13 is coming soon.";
+export const FREE_STATUS = "Chapters 1 through 13 are free to read.";
+export const SOON_STATUS = "Chapter 14 is coming soon.";
 
 export interface BoardArt {
   src: string;
