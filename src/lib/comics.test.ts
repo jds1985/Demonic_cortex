@@ -173,7 +173,18 @@ describe("comic chapters", () => {
     assert.equal(chapter.leaves[46]?.stem, "p45");
   });
 
+  it("opens chapter 14, Blood Transfusion, with 45 pages", () => {
+    const chapter = getComicChapter(14);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 47);
+    assert.equal(chapter.heading, "Chapter Fourteen");
+    assert.equal(chapter.name, "Blood Transfusion");
+    assert.equal(chapter.folder, "/comics/ch14");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Fourteen: Blood Transfusion.");
+    assert.equal(chapter.leaves[46]?.stem, "p45");
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(14), null);
+    assert.equal(getComicChapter(15), null);
   });
 });

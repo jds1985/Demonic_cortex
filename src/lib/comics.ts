@@ -143,6 +143,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 13 cover. Under the glowing title Demonic Cortex, Rayne stands in a moonlit forest in her new armor: a black crow-feather top with a crow head at the chest, an open grey-brown wolf-fur vest with big iron spikes, spiked fur bracers, fur capri pants, and her long navy coat. She has long silver-grey box braids, one green eye and one blue. Behind her a huge grey-black werewolf howls at the full moon, broken chains hanging from his wrists, while black crows circle overhead.",
   },
+  {
+    number: 14,
+    heading: "Chapter Fourteen",
+    name: "Blood Transfusion",
+    pageCount: 45,
+    coverAlt:
+      "Chapter 14 cover. Under the glowing title Demonic Cortex, Rayne sits on the steps of an old farmhouse porch at night in a grey zip-up hoodie over a black sports bra and dark pants, her long silver-grey box braids falling over her shoulders, one green eye and one blue, hands in her pockets. Duke sits close behind her in a wide-brim hat and long black coat, his blue eyes glowing. A small brown bat hangs from a porch beam. A full moon lights the yard, and in the distance a dark hunched figure with glowing red eyes stands near a barn.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {
