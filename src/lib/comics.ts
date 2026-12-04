@@ -151,6 +151,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 14 cover. Under the glowing title Demonic Cortex, Rayne sits on the steps of an old farmhouse porch at night in a grey zip-up hoodie over a black sports bra and dark pants, her long silver-grey box braids falling over her shoulders, one green eye and one blue, hands in her pockets. Duke sits close behind her in a wide-brim hat and long black coat, his blue eyes glowing. A small brown bat hangs from a porch beam. A full moon lights the yard, and in the distance a dark hunched figure with glowing red eyes stands near a barn.",
   },
+  {
+    number: 15,
+    heading: "Chapter Fifteen",
+    name: "Witches Brew",
+    pageCount: 58,
+    coverAlt:
+      "Chapter 15 cover. Under the glowing title Demonic Cortex, a tall dark stone tower stands under a full moon, a purple window at the top showing a glowing hand print. Around the base, a pack of black cracked-stone hounds with glowing red cracks and red eyes crouch on jagged ground.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {

@@ -184,7 +184,18 @@ describe("comic chapters", () => {
     assert.equal(chapter.leaves[46]?.stem, "p45");
   });
 
+  it("opens chapter 15, Witches Brew, with 58 pages", () => {
+    const chapter = getComicChapter(15);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 60);
+    assert.equal(chapter.heading, "Chapter Fifteen");
+    assert.equal(chapter.name, "Witches Brew");
+    assert.equal(chapter.folder, "/comics/ch15");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Fifteen: Witches Brew.");
+    assert.equal(chapter.leaves[59]?.stem, "p58");
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(15), null);
+    assert.equal(getComicChapter(16), null);
   });
 });
