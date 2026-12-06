@@ -1,6 +1,6 @@
 /**
- * Lettered comic chapters. Each chapter has its own cover, its own title page,
- * and its numbered pages, all stored under public/comics/chNN/.
+ * Lettered comic chapters. Each chapter has its own cover, numbered pages,
+ * and (unless hasTitle is false) a title page, all stored under public/comics/chNN/.
  * To add a chapter: export its images into public/comics/chNN/ with the same
  * file names and add an entry below.
  */
@@ -36,6 +36,8 @@ interface ComicChapterSource {
   name: string;
   pageCount: number;
   coverAlt: string;
+  /** Defaults to true. Chapter 16 has no title page. */
+  hasTitle?: boolean;
 }
 
 const SOURCES: ComicChapterSource[] = [
@@ -159,19 +161,30 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 15 cover. Under the glowing title Demonic Cortex, a tall dark stone tower stands under a full moon, a purple window at the top showing a glowing hand print. Around the base, a pack of black cracked-stone hounds with glowing red cracks and red eyes crouch on jagged ground.",
   },
+  {
+    number: 16,
+    heading: "Chapter Sixteen",
+    name: "Mirror, Mirror",
+    pageCount: 42,
+    hasTitle: false,
+    coverAlt:
+      "Chapter 16 cover. Rayne stands in a stone hall in dark armor and a fur-collared coat, her long silver-grey box braids falling over her shoulders, one green eye and one blue. She holds a cracked emerald-shard helm with chain mail in one hand and a pair of crescent daggers joined by a dark-iron chain, each with a spiked ring guard and a red gem. Behind her, a hooded figure looms in purple smoke, one blue eye and one green glowing from the dark hood.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {
   const folder = `/comics/ch${String(source.number).padStart(2, "0")}`;
   const leaves: ComicLeaf[] = [
     { kind: "cover", stem: "cover", label: "Cover", alt: source.coverAlt },
-    {
+  ];
+  if (source.hasTitle !== false) {
+    leaves.push({
       kind: "title",
       stem: "title",
       label: "Title page",
       alt: `Title page. Demonic Cortex. ${source.heading}: ${source.name}.`,
-    },
-  ];
+    });
+  }
   for (let page = 1; page <= source.pageCount; page += 1) {
     leaves.push({
       kind: "page",
@@ -210,8 +223,10 @@ export function clampLeaf(chapter: ComicChapter, index: number): number {
 /** Reads "#page-7" (page 7 of the story) or "#cover" / "#title" from a URL hash. */
 export function leafFromHash(chapter: ComicChapter, hash: string): number | null {
   const value = hash.replace(/^#/, "").toLowerCase();
-  if (value === "cover") return 0;
-  if (value === "title") return 1;
+  if (value === "cover" || value === "title") {
+    const index = chapter.leaves.findIndex((leaf) => leaf.kind === value);
+    return index >= 0 ? index : null;
+  }
   const match = /^page-(\d{1,3})$/.exec(value);
   if (!match) return null;
   const index = chapter.leaves.findIndex((leaf) => leaf.stem === `p${match[1].padStart(2, "0")}`);

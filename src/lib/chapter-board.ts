@@ -2,8 +2,8 @@ import { listChapters, type ChapterAccess } from "./catalog";
 import { getComicChapter, leafSrc, leafSrcSet, type ComicChapter, type ComicLeaf } from "./comics";
 
 /** Shown on the chapters page. Kept in one place so the page cannot drift. */
-export const FREE_STATUS = "Chapters 1 through 15 are free to read.";
-export const SOON_STATUS = "Chapter 16 is coming soon.";
+export const FREE_STATUS = "Chapters 1 through 16 are free to read.";
+export const SOON_STATUS = "Chapter 17 is coming soon.";
 
 export interface BoardArt {
   src: string;
@@ -33,7 +33,7 @@ export function boardChapters(): BoardChapter[] {
     const comic = chapter.access === "free" ? getComicChapter(chapter.number) : null;
     const cover = comic?.leaves.find((leaf) => leaf.kind === "cover") ?? null;
     const title = comic?.leaves.find((leaf) => leaf.kind === "title") ?? null;
-    if (!comic || !cover || !title) {
+    if (!comic || !cover) {
       return {
         number: chapter.number,
         access: chapter.access,
@@ -50,7 +50,7 @@ export function boardChapters(): BoardChapter[] {
       name: comic.name,
       heading: comic.heading,
       cover: art(comic, cover),
-      title: art(comic, title),
+      title: title ? art(comic, title) : null,
       readHref: `/read/${chapter.number}`,
     };
   });

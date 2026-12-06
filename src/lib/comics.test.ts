@@ -195,7 +195,25 @@ describe("comic chapters", () => {
     assert.equal(chapter.leaves[59]?.stem, "p58");
   });
 
+  it("opens chapter 16, Mirror, Mirror, with 42 pages and no title page", () => {
+    const chapter = getComicChapter(16);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 43);
+    assert.equal(chapter.heading, "Chapter Sixteen");
+    assert.equal(chapter.name, "Mirror, Mirror");
+    assert.equal(chapter.folder, "/comics/ch16");
+    assert.equal(chapter.leaves[0]?.kind, "cover");
+    assert.equal(chapter.leaves[1]?.kind, "page");
+    assert.equal(chapter.leaves[1]?.stem, "p01");
+    assert.equal(chapter.leaves.some((leaf) => leaf.kind === "title"), false);
+    assert.equal(chapter.leaves[42]?.stem, "p42");
+    assert.equal(leafFromHash(chapter, "#title"), null);
+    assert.equal(leafFromHash(chapter, "#cover"), 0);
+    assert.equal(leafFromHash(chapter, "#page-1"), 1);
+    assert.equal(leafFromHash(chapter, "#page-42"), 42);
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(16), null);
+    assert.equal(getComicChapter(17), null);
   });
 });

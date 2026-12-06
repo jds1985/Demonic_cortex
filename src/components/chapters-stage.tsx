@@ -69,7 +69,7 @@ export function ChaptersStage() {
     const title = titleRef.current;
     const caption = captionRef.current;
     const back = backRef.current;
-    if (!cover || !title || !caption || !back) return;
+    if (!cover || !caption || !back) return;
     let alive = true;
     const animations = playOpen(cover, title, caption, back, originRef.current);
     const onFinish = () => {
@@ -301,7 +301,7 @@ export function ChaptersStage() {
 
       {modal ? <div className={styles.scrim} aria-hidden="true" /> : null}
 
-      {openChapterData?.readHref && openChapterData.cover && openChapterData.title ? (
+      {openChapterData?.readHref && openChapterData.cover ? (
         <div className={styles.opener}>
           <button ref={backRef} type="button" className={styles.back} onClick={close}>
             <span aria-hidden="true">‹ </span>
@@ -309,6 +309,7 @@ export function ChaptersStage() {
           </button>
           <Link
             className={styles.spread}
+            data-cover-only={openChapterData.title ? undefined : ""}
             href={openChapterData.readHref}
             aria-label={`Read chapter ${openChapterData.number}, ${openChapterData.name}`}
           >
@@ -321,9 +322,11 @@ export function ChaptersStage() {
               </span>
               <span className={styles.readLine}>Tap to read</span>
             </h2>
-            <span className={`${styles.page} ${styles.pageTitle}`} ref={titleRef}>
-              <Art art={openChapterData.title} sizes={OPEN_SIZES} eager />
-            </span>
+            {openChapterData.title ? (
+              <span className={`${styles.page} ${styles.pageTitle}`} ref={titleRef}>
+                <Art art={openChapterData.title} sizes={OPEN_SIZES} eager />
+              </span>
+            ) : null}
           </Link>
         </div>
       ) : null}
@@ -425,7 +428,7 @@ function prefersReducedMotion(): boolean {
 
 function playOpen(
   cover: HTMLElement,
-  title: HTMLElement,
+  title: HTMLElement | null,
   caption: HTMLElement,
   back: HTMLElement,
   origin: Origin | null,
@@ -434,7 +437,7 @@ function playOpen(
   const duration = reduce ? 280 : 920;
   const easing = "cubic-bezier(0.22, 0.7, 0.2, 1)";
   const coverShift = reduce ? null : shiftOf(cover, origin);
-  const titleShift = reduce ? null : shiftOf(title, origin);
+  const titleShift = !title || reduce ? null : shiftOf(title, origin);
   const coverFrames: Keyframe[] = coverShift
     ? [
         {
@@ -488,12 +491,15 @@ function playOpen(
         { opacity: 0, offset: 0.58 },
         { opacity: 1 },
       ];
-  return [
+  const animations = [
     cover.animate(coverFrames, { duration, easing, fill: "both" }),
-    title.animate(titleFrames, { duration, easing, fill: "both" }),
     caption.animate(captionFrames, { duration, easing, fill: "both" }),
     back.animate(backFrames, { duration, easing, fill: "both" }),
   ];
+  if (title) {
+    animations.splice(1, 0, title.animate(titleFrames, { duration, easing, fill: "both" }));
+  }
+  return animations;
 }
 
 function shiftOf(element: HTMLElement, origin: Origin | null): { dx: number; dy: number; scale: number } | null {

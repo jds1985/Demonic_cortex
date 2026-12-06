@@ -170,6 +170,13 @@
   color: inherit;
 }
 
+.spread[data-cover-only] {
+  grid-template-columns: auto;
+  grid-template-areas:
+    "cover"
+    "caption";
+}
+
 .pageCover {
   grid-area: cover;
 }
