@@ -36,7 +36,7 @@ interface ComicChapterSource {
   name: string;
   pageCount: number;
   coverAlt: string;
-  /** Defaults to true. Chapter 16 has no title page. */
+  /** Defaults to true. Set false for a chapter without a title page. */
   hasTitle?: boolean;
 }
 
@@ -166,9 +166,16 @@ const SOURCES: ComicChapterSource[] = [
     heading: "Chapter Sixteen",
     name: "Mirror, Mirror",
     pageCount: 42,
-    hasTitle: false,
     coverAlt:
-      "Chapter 16 cover. Rayne stands in a stone hall in dark armor and a fur-collared coat, her long silver-grey box braids falling over her shoulders, one green eye and one blue. She holds a cracked emerald-shard helm with chain mail in one hand and a pair of crescent daggers joined by a dark-iron chain, each with a spiked ring guard and a red gem. Behind her, a hooded figure looms in purple smoke, one blue eye and one green glowing from the dark hood.",
+      "Chapter 16 cover. Under the glowing title Demonic Cortex, Rayne stands in a stone hall in dark armor and a fur-collared coat, her long silver-grey box braids falling over her shoulders, one green eye and one blue. She holds a cracked emerald-shard helm with chain mail in one hand and a pair of crescent daggers joined by a dark-iron chain, each with a spiked ring guard and a red gem. Behind her, a hooded figure looms in purple smoke, one blue eye and one green glowing from the dark hood.",
+  },
+  {
+    number: 17,
+    heading: "Chapter Seventeen",
+    name: "Petrified Dead",
+    pageCount: 43,
+    coverAlt:
+      "Chapter 17 cover. Under the glowing title Demonic Cortex, Rayne fills the frame in a foggy graveyard at night, lamp posts and leaning tombstones behind her. She wears a black chain-mail mask with a crown of curved horns and broken emerald shards, one real eye showing and a jagged emerald crystal over the other, her long silver-grey box braids falling past a fur collar. She holds up a pair of crescent daggers with red gems, joined by a dark-iron chain.",
   },
 ];
 

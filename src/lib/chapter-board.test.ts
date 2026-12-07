@@ -4,9 +4,9 @@ import { describe, it } from "node:test";
 import { boardChapters, FREE_STATUS, SOON_STATUS } from "./chapter-board";
 
 describe("chapter board", () => {
-  it("uses the real names and art for chapters 1 through 16", () => {
+  it("uses the real names and art for chapters 1 through 17", () => {
     const board = boardChapters();
-    assert.equal(board.length, 17);
+    assert.equal(board.length, 18);
     assert.equal(board[0]?.name, "How It Started");
     assert.equal(board[1]?.name, "The Book of Lies");
     assert.equal(board[2]?.name, "Help in the Darkness");
@@ -23,6 +23,7 @@ describe("chapter board", () => {
     assert.equal(board[13]?.name, "Blood Transfusion");
     assert.equal(board[14]?.name, "Witches Brew");
     assert.equal(board[15]?.name, "Mirror, Mirror");
+    assert.equal(board[16]?.name, "Petrified Dead");
     assert.equal(board[0]?.readHref, "/read/1");
     assert.equal(board[10]?.readHref, "/read/11");
     assert.equal(board[11]?.readHref, "/read/12");
@@ -30,6 +31,7 @@ describe("chapter board", () => {
     assert.equal(board[13]?.readHref, "/read/14");
     assert.equal(board[14]?.readHref, "/read/15");
     assert.equal(board[15]?.readHref, "/read/16");
+    assert.equal(board[16]?.readHref, "/read/17");
     assert.match(board[0]?.cover?.src ?? "", /\/comics\/ch01\/cover-/);
     assert.match(board[0]?.title?.src ?? "", /\/comics\/ch01\/title-/);
     assert.match(board[10]?.cover?.src ?? "", /\/comics\/ch11\/cover-/);
@@ -43,12 +45,14 @@ describe("chapter board", () => {
     assert.match(board[14]?.cover?.src ?? "", /\/comics\/ch15\/cover-/);
     assert.match(board[14]?.title?.src ?? "", /\/comics\/ch15\/title-/);
     assert.match(board[15]?.cover?.src ?? "", /\/comics\/ch16\/cover-/);
-    assert.equal(board[15]?.title, null);
+    assert.match(board[15]?.title?.src ?? "", /\/comics\/ch16\/title-/);
+    assert.match(board[16]?.cover?.src ?? "", /\/comics\/ch17\/cover-/);
+    assert.match(board[16]?.title?.src ?? "", /\/comics\/ch17\/title-/);
   });
 
-  it("does not invent titles or covers for chapter 17", () => {
+  it("does not invent titles or covers for chapter 18", () => {
     const board = boardChapters();
-    for (const chapter of board.slice(16)) {
+    for (const chapter of board.slice(17)) {
       assert.equal(chapter.access, "upcoming");
       assert.equal(chapter.name, null);
       assert.equal(chapter.heading, null);
@@ -59,8 +63,8 @@ describe("chapter board", () => {
   });
 
   it("states which chapters are free and which are coming soon", () => {
-    assert.equal(FREE_STATUS, "Chapters 1 through 16 are free to read.");
-    assert.equal(SOON_STATUS, "Chapter 17 is coming soon.");
+    assert.equal(FREE_STATUS, "Chapters 1 through 17 are free to read.");
+    assert.equal(SOON_STATUS, "Chapter 18 is coming soon.");
     assert.equal(`${FREE_STATUS} ${SOON_STATUS}`.includes("through 4"), false);
   });
 });
