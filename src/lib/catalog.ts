@@ -1,6 +1,6 @@
-export const CHAPTER_COUNT = 18;
+export const CHAPTER_COUNT = 19;
 /** Chapters 1 through FREE_THROUGH are free to read. */
-export const FREE_THROUGH = 17;
+export const FREE_THROUGH = 18;
 export const LOCKED_THROUGH = 7;
 
 export type ChapterAccess = "free" | "locked" | "upcoming";

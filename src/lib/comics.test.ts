@@ -225,7 +225,20 @@ describe("comic chapters", () => {
     assert.equal(leafFromHash(chapter, "#page-43"), 44);
   });
 
+  it("opens chapter 18, Curse of the Spelling Bee, with a title page and 40 pages", () => {
+    const chapter = getComicChapter(18);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 42);
+    assert.equal(chapter.heading, "Chapter Eighteen");
+    assert.equal(chapter.name, "Curse of the Spelling Bee");
+    assert.equal(chapter.folder, "/comics/ch18");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Eighteen: Curse of the Spelling Bee.");
+    assert.equal(chapter.leaves[2]?.stem, "p01");
+    assert.equal(chapter.leaves[41]?.stem, "p40");
+    assert.equal(leafFromHash(chapter, "#page-40"), 41);
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(18), null);
+    assert.equal(getComicChapter(19), null);
   });
 });

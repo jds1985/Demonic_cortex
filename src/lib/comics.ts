@@ -177,6 +177,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 17 cover. Under the glowing title Demonic Cortex, Rayne fills the frame in a foggy graveyard at night, lamp posts and leaning tombstones behind her. She wears a black chain-mail mask with a crown of curved horns and broken emerald shards, one real eye showing and a jagged emerald crystal over the other, her long silver-grey box braids falling past a fur collar. She holds up a pair of crescent daggers with red gems, joined by a dark-iron chain.",
   },
+  {
+    number: 18,
+    heading: "Chapter Eighteen",
+    name: "Curse of the Spelling Bee",
+    pageCount: 40,
+    coverAlt:
+      "Chapter 18 cover. Under the glowing title Demonic Cortex, Rayne sits in a candlelit crypt in a black chain-mail mask with a crown of curved horns and broken emerald shards, her long silver-grey box braids falling over a fur-collared coat. She holds an open iron-banded chest in her bone-white skeletal hands, and inside it a black-amber honeycomb hive glows with green and gold light. A small fuzzy yellow-and-black bee with green eyes, yellow emo hair and a curved horn hovers beside her, holding a stinger quill.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {
