@@ -193,6 +193,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 19 cover. Under the glowing title Demonic Cortex, Rayne stands on black rocks in a lake of fire, a burning sword over her shoulder and her chained crescent daggers at her hip. She wears a black chain-mail mask with a crown of green shards, purple gems and curved horns, her long silver-grey box braids falling over a fur-collared coat and a long dark cape. All around her, horned demons, armored warriors, winged shapes, huge spiders and shadowy beasts rise out of the flames under a red sky.",
   },
+  {
+    number: 20,
+    heading: "Chapter Twenty",
+    name: "Bad Hair Day",
+    pageCount: 42,
+    coverAlt:
+      "Chapter 20 cover. Under the glowing title Demonic Cortex, Rayne stands inside the Antichrist comedy club, lit by a pink neon devil face and green stained-glass windows. She wears a black chain-mail mask with a crown of curved horns and green shards and a long dark fur-collared coat, her long silver-grey box braids gleaming like chains. In one clawed skeletal hand she raises a big tangled clump of pale grey ghoul hair, and beside her a red-haired woman holds a small pug.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {

@@ -251,7 +251,20 @@ describe("comic chapters", () => {
     assert.equal(leafFromHash(chapter, "#page-70"), 71);
   });
 
+  it("opens chapter 20, Bad Hair Day, with a title page and 42 pages", () => {
+    const chapter = getComicChapter(20);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 44);
+    assert.equal(chapter.heading, "Chapter Twenty");
+    assert.equal(chapter.name, "Bad Hair Day");
+    assert.equal(chapter.folder, "/comics/ch20");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Twenty: Bad Hair Day.");
+    assert.equal(chapter.leaves[2]?.stem, "p01");
+    assert.equal(chapter.leaves[43]?.stem, "p42");
+    assert.equal(leafFromHash(chapter, "#page-42"), 43);
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(20), null);
+    assert.equal(getComicChapter(21), null);
   });
 });
