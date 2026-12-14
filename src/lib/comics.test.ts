@@ -238,7 +238,20 @@ describe("comic chapters", () => {
     assert.equal(leafFromHash(chapter, "#page-40"), 41);
   });
 
+  it("opens chapter 19, 13 Demons, with a title page and 70 pages", () => {
+    const chapter = getComicChapter(19);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 72);
+    assert.equal(chapter.heading, "Chapter Nineteen");
+    assert.equal(chapter.name, "13 Demons");
+    assert.equal(chapter.folder, "/comics/ch19");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Nineteen: 13 Demons.");
+    assert.equal(chapter.leaves[2]?.stem, "p01");
+    assert.equal(chapter.leaves[71]?.stem, "p70");
+    assert.equal(leafFromHash(chapter, "#page-70"), 71);
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(19), null);
+    assert.equal(getComicChapter(20), null);
   });
 });

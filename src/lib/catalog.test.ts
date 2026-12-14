@@ -5,12 +5,13 @@ import { isSubscriber } from "./access";
 import { canReadBody, chapterAccess, listChapters, parseChapterNumber } from "./catalog";
 
 describe("chapter catalog", () => {
-  it("lists 19 chapters: 1-18 free, 19 upcoming", () => {
+  it("lists 20 chapters: 1-19 free, 20 upcoming", () => {
     const chapters = listChapters();
-    assert.equal(chapters.length, 19);
+    assert.equal(chapters.length, 20);
     assert.deepEqual(
       chapters.map((chapter) => chapter.access),
       [
+        "free",
         "free",
         "free",
         "free",
@@ -33,12 +34,12 @@ describe("chapter catalog", () => {
       ],
     );
     assert.equal(chapters[0]?.title, "Chapter 1");
-    assert.equal(chapters[18]?.title, "Chapter 19");
+    assert.equal(chapters[19]?.title, "Chapter 20");
   });
 
   it("rejects chapter numbers outside the book", () => {
     assert.equal(chapterAccess(0), null);
-    assert.equal(chapterAccess(20), null);
+    assert.equal(chapterAccess(21), null);
     assert.equal(parseChapterNumber("0"), null);
     assert.equal(parseChapterNumber("99"), null);
     assert.equal(parseChapterNumber("1a"), null);

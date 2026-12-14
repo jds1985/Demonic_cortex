@@ -185,6 +185,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 18 cover. Under the glowing title Demonic Cortex, Rayne sits in a candlelit crypt in a black chain-mail mask with a crown of curved horns and broken emerald shards, her long silver-grey box braids falling over a fur-collared coat. She holds an open iron-banded chest in her bone-white skeletal hands, and inside it a black-amber honeycomb hive glows with green and gold light. A small fuzzy yellow-and-black bee with green eyes, yellow emo hair and a curved horn hovers beside her, holding a stinger quill.",
   },
+  {
+    number: 19,
+    heading: "Chapter Nineteen",
+    name: "13 Demons",
+    pageCount: 70,
+    coverAlt:
+      "Chapter 19 cover. Under the glowing title Demonic Cortex, Rayne stands on black rocks in a lake of fire, a burning sword over her shoulder and her chained crescent daggers at her hip. She wears a black chain-mail mask with a crown of green shards, purple gems and curved horns, her long silver-grey box braids falling over a fur-collared coat and a long dark cape. All around her, horned demons, armored warriors, winged shapes, huge spiders and shadowy beasts rise out of the flames under a red sky.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {
