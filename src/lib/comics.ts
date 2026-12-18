@@ -201,6 +201,14 @@ const SOURCES: ComicChapterSource[] = [
     coverAlt:
       "Chapter 20 cover. Under the glowing title Demonic Cortex, Rayne stands inside the Antichrist comedy club, lit by a pink neon devil face and green stained-glass windows. She wears a black chain-mail mask with a crown of curved horns and green shards and a long dark fur-collared coat, her long silver-grey box braids gleaming like chains. In one clawed skeletal hand she raises a big tangled clump of pale grey ghoul hair, and beside her a red-haired woman holds a small pug.",
   },
+  {
+    number: 21,
+    heading: "Chapter Twenty-One",
+    name: "Satan",
+    pageCount: 88,
+    coverAlt:
+      "Chapter 21 cover. Under the glowing title Demonic Cortex, Rayne stands as the horned queen of hell on rocky ground, a long sword in one clawed hand, her long silver-grey box braids flowing like chains and long ragged translucent wings spread behind her dark armor set with red gems. Around her prowl snarling grey werewolves, a giant yellow-and-black killer bee hovers beside her, and black crows fill a blood-red sky above a dark gothic castle. The Book One finale.",
+  },
 ];
 
 function buildChapter(source: ComicChapterSource): ComicChapter {

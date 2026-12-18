@@ -264,7 +264,22 @@ describe("comic chapters", () => {
     assert.equal(leafFromHash(chapter, "#page-42"), 43);
   });
 
+  it("opens chapter 21, Satan, with a title page, 87 story pages, End of Book One, and the Book Two teaser", () => {
+    const chapter = getComicChapter(21);
+    assert.ok(chapter);
+    assert.equal(chapter.leaves.length, 90);
+    assert.equal(chapter.heading, "Chapter Twenty-One");
+    assert.equal(chapter.name, "Satan");
+    assert.equal(chapter.folder, "/comics/ch21");
+    assert.equal(chapter.leaves[0]?.stem, "cover");
+    assert.equal(chapter.leaves[1]?.alt, "Title page. Demonic Cortex. Chapter Twenty-One: Satan.");
+    assert.equal(chapter.leaves[2]?.stem, "p01");
+    assert.equal(chapter.leaves[88]?.stem, "p87");
+    assert.equal(chapter.leaves[89]?.stem, "p88");
+    assert.equal(leafFromHash(chapter, "#page-88"), 89);
+  });
+
   it("has no comic for chapters without art", () => {
-    assert.equal(getComicChapter(21), null);
+    assert.equal(getComicChapter(22), null);
   });
 });
